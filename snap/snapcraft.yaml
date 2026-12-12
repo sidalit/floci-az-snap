@@ -1,6 +1,6 @@
 name: floci-az
 base: core26
-version: '0.16.0'
+version: '0.18.0'
 title: Floci AZ
 icon: snap/gui/floci-az.png
 summary: A local Azure emulator for development and testing

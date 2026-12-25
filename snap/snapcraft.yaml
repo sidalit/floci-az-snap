@@ -5,19 +5,33 @@ title: Floci AZ
 icon: snap/gui/floci-az.png
 summary: A local Azure emulator for development and testing
 description: |
-  Floci AZ provides Azure-compatible APIs for local development, testing and
-  CI, including Blob, Queue and Table Storage, Cosmos DB, Key Vault, App
-  Configuration, Entra ID and Resource Manager. Point your Azure SDK, CLI or
-  infrastructure tools at http://127.0.0.1:4577.
+  Floci AZ emulates Azure on your computer for development, testing and CI. It
+  covers Blob, Queue and Table Storage, Cosmos DB, Key Vault, App
+  Configuration, Entra ID, Resource Manager and more.
 
-  The service starts on localhost and persists its state across restarts.
-  Docker-backed services, including Functions, Event Hubs and the web
-  console, require a separately installed Docker Engine. For these features,
-  connect:
+  **Requirements**
+
+  Functions, Event Hubs, other container-backed services and the web console
+  need Docker Engine, installed separately.
+
+  **Getting started**
+
+  The service starts after installation on `http://127.0.0.1:4577`. Point your
+  Azure CLI, SDK or infrastructure tools at it.
+
+  **Settings**
+
+     sudo snap set floci-az port=4578
+
+  Data is kept in /var/snap/floci-az/common/data.
+
+  **Access**
+
+  The APIs have no login and are reachable from this machine only. To use the
+  services that need Docker, run:
 
      sudo snap connect floci-az:docker
-
-  This is a development emulator; its APIs are not an authenticated service.
+     sudo snap restart floci-az.daemon
 license: MIT
 grade: stable
 confinement: strict

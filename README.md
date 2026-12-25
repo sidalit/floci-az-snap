@@ -54,6 +54,12 @@ sudo snap set floci-az port=4578
 
 State lives in `/var/snap/floci-az/common/data`. Other [upstream settings](https://floci.io/floci-az/configuration/advanced/application-yml/) go in `/var/snap/floci-az/common/config/application.properties`; restart the daemon after editing.
 
+To let the foreground `floci-az` command use files on external drives:
+
+```bash
+sudo snap connect floci-az:removable-media    # optional: /media, /mnt
+```
+
 ## Limitations
 
 - The emulator has no authentication: keep it on loopback or a trusted network.
